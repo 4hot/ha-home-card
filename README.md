@@ -2,6 +2,8 @@
 
 A Home Assistant dashboard card for the HP LaserJet MFP M234sdw and two NETGEAR switches. The card uses the device and entities created by the integration for your hardware.
 
+![Home Assistant dashboard with HP LaserJet M234sdw, NETGEAR GS108Tv3, and NETGEAR MS108EUP cards](docs/images/ha-home-card-dashboard.webp)
+
 ## Required integrations
 
 | Device | Install and configure first |
