@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NETGEAR Switch Cards — demo</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px; background: #101318; color: #e8eaed;
+    font: 14px/1.5 Roboto, system-ui, sans-serif;
+    --primary-text-color: #e8eaed; --secondary-text-color: #a4abb5;
+    --secondary-background-color: #29303a; --primary-color: #45afff; }
+  body.light { background: #f3f5f8; color: #202630; --primary-text-color: #202630;
+    --secondary-text-color: #67717f; --secondary-background-color: #edf0f5; }
+  main { max-width: 1180px; margin: auto; }
+  header { display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; margin-bottom: 20px; }
+  h1 { font-size: 19px; margin: 0 0 3px; font-weight: 600; }
+  p { margin: 0; color: var(--secondary-text-color); font-size: 12px; }
+  button { border: 1px solid #63708466; background: transparent; color: inherit;
+    border-radius: 9px; padding: 7px 12px; cursor: pointer; white-space: nowrap; }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  netgear-switch-card { min-width: 0; border-radius: 14px; background: #1c222b;
+    border: 1px solid #39414d; --ha-card-background: #1c222b; --card-background-color: #1c222b;
+    --ha-card-border-radius: 14px; }
+  .light netgear-switch-card { background: white; border-color: #dce1e8;
+    --ha-card-background: white; --card-background-color: white; }
+  @media(max-width: 760px) { body { padding: 12px; } .cards { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    header { align-items: start; } h1 { font-size: 16px; } }
+</style>
+<main>
+  <header><div><h1>NETGEAR Switch Cards</h1><p>Демонстрационные данные · Нажмите на порт</p></div>
+    <button id="theme" type="button">Сменить тему</button></header>
+  <div class="cards"><netgear-switch-card id="ms"></netgear-switch-card><netgear-switch-card id="gs"></netgear-switch-card></div>
+</main>
+<script src="fixtures.js"></script>
+<script src="../../../ha-home-card.js"></script>
+<script>
+  window.demo = {};
+  for (const [id, model] of [['ms', 'ms108eup'], ['gs', 'gs108tv3']]) {
+    const fixture = makeNetgearFixture(model), card = document.getElementById(id);
+    card.setConfig({ type: 'custom:netgear-switch-card', model, device_id: fixture.device,
+      name: `NETGEAR ${model === 'ms108eup' ? 'MS108EUP' : 'GS108Tv3'}`, language: 'ru' });
+    card.hass = fixture.hass;
+    demo[id] = { fixture, card, update(entity, value, attributes) { card.hass = fixture.update(entity, value, attributes); } };
+  }
+  document.getElementById('theme').onclick = () => document.body.classList.toggle('light');
+  window.demoReady = true;
+</script>
+</html>

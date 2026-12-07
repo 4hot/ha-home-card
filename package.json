@@ -1,0 +1,9 @@
+{
+  "name": "ha-home-card",
+  "version": "0.1.8",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node --test \"cards/*/tests/*.test.cjs\" \"tests/*.test.cjs\""
+  }
+}
